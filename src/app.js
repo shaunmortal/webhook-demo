@@ -35,6 +35,7 @@ export function createApp({ secret }) {
 
   return createServer(async (req, res) => {
     try {
+      if (req.method === 'GET' && req.url === '/health') return json(res, 200, { ok: true })
       if (req.method === 'GET' && req.url === '/events') return json(res, 200, events)
       if (req.method !== 'POST' || req.url !== '/webhook') return json(res, 404, { error: 'not found' })
       const body = await readBody(req)
