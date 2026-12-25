@@ -34,6 +34,12 @@ test('rejects a body that is not JSON', async () => {
   assert.equal((await post('not json')).status, 400)
 })
 
+test('answers a health check', async () => {
+  const response = await fetch(`${url}/health`)
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), { ok: true })
+})
+
 test('answers 404 for anything else', async () => {
   assert.equal((await fetch(`${url}/nope`)).status, 404)
 })
